@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+    }
+
+    h1 {
+        color: #174a7e;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background: #174a7e;
+        color: white;
+    }
+
+    a {
+        color: #174a7e;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 15px;
+        background: #174a7e;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="container">
+
+<h1>Liste des étudiants</h1>
+
+<a class="btn" href="{% url 'students:create' %}">
+    + Inscrire un étudiant
+</a>
+
+<form method="get">
+    <input type="text" name="q"
+           placeholder="Rechercher un étudiant"
+           value="{{ query }}">
+    <button type="submit">Rechercher</button>
+</form>
+
+<p>Nombre d'étudiants : {{ students|length }}</p>
+
+<table>
+    <tr>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Classe</th>
+        <th>Statut</th>
+        <th>Détails</th>
+    </tr>
+
+{% for student in students %}
+<tr>
+    <td>{{ student.first_name }}</td>
+    <td>{{ student.last_name }}</td>
+    <td>{{ student.email }}</td>
+    <td>{{ student.classe }}</td>
+    <td>
+        {% if student.active %}
+            Actif
+        {% else %}
+            Inactif
+        {% endif %}
+    </td>
+    <td>
+        <a href="{% url 'students:detail' student.id %}">Voir</a>
+    </td>
+</tr>
+
+{% empty %}
+<tr>
+    <td colspan="6">Aucun étudiant trouvé.</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<p><a href="/">Retour à l'accueil</a></p>
+
+</div>
+
+{% endblock %}

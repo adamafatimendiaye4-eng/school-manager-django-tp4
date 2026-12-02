@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil - École</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 40px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 { color: #174a7e; }
+        .card {
+            display: inline-block;
+            background: #e5f0ff;
+            padding: 25px;
+            margin: 10px;
+            border-radius: 8px;
+            min-width: 180px;
+        }
+        a { color: #174a7e; margin-right: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ school_name }}</h1>
+        <h2>Tableau de bord</h2>
+
+    <div class="card">
+        <h3>Étudiants inscrits</h3>
+        <h1>{{ nb_students }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Étudiants actifs</h3>
+        <h1>{{ nb_active }}</h1>
+    </div>
+
+    <p>
+        <a href="/students/">Voir les étudiants</a>
+        <a href="/teachers/">Voir les enseignants</a>
+        <a href="/admin/">Administration</a>
+    </p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+</head>
+<body>
+    <h1>{{ school_name }}</h1>
+
+    <h2>Bienvenue dans notre établissement</h2>
+
+    <p>Nombre d'étudiants : {{ nb_students }}</p>
+    <p>Étudiants actifs : {{ nb_active }}</p>
+
+    <a href="{% url 'pages:about' %}">À propos</a>
+    <br>
+    <a href="{% url 'students:list' %}">Voir les étudiants</a>
+</body>
+</html>

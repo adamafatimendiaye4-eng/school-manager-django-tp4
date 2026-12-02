@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f8;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+    }
+
+    h1 {
+        color: #174a7e;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background: #174a7e;
+        color: white;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 15px;
+        background: #174a7e;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="container">
+
+<h1>Liste des enseignants</h1>
+
+<a class="btn" href="{% url 'teachers:create' %}">
+    + Ajouter un enseignant
+</a>
+
+<p>Nombre d'enseignants : {{ teachers|length }}</p>
+
+<table>
+    <tr>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Matière enseignée</th>
+    </tr>
+
+    {% for teacher in teachers %}
+    <tr>
+        <td>{{ teacher.first_name }}</td>
+        <td>{{ teacher.last_name }}</td>
+        <td>{{ teacher.email }}</td>
+        <td>{{ teacher.subject }}</td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="4">Aucun enseignant enregistré.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p><a href="/">Retour à l'accueil</a></p>
+
+</div>
+
+{% endblock %}

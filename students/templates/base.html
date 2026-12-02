@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>School Manager</title>
+</head>
+<body>
+
+    <header>
+        <h1>School Manager</h1>
+        <nav>
+            <a href="/">Accueil</a> |
+            <a href="{% url 'students:list' %}">Étudiants</a> |
+            <a href="{% url 'teachers:list' %}">Enseignants</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Détail de l'étudiant</h1>
+
+<p><strong>Prénom :</strong> {{ student.first_name }}</p>
+<p><strong>Nom :</strong> {{ student.last_name }}</p>
+<p><strong>Email :</strong> {{ student.email }}</p>
+<p><strong>Classe :</strong> {{ student.classe }}</p>
+<p><strong>Téléphone :</strong> {{ student.phone|default:"Non renseigné" }}</p>
+
+<p><strong>Statut :</strong>
+    {% if student.active %}
+        Actif
+    {% else %}
+        Inactif
+    {% endif %}
+</p>
+
+<p><strong>Date de naissance :</strong>
+    {{ student.birth_date|default:"Non renseignée" }}
+</p>
+
+<p><strong>Date d'inscription :</strong> {{ student.created_at }}</p>
+
+<hr>
+
+<a href="{% url 'students:update' student.id %}">Modifier</a>
+
+<a href="{% url 'students:delete' student.id %}">Supprimer</a>
+
+<a href="{% url 'students:list' %}">Retour à la liste</a>
+
+{% endblock %}
